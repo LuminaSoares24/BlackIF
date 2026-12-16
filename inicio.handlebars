@@ -1,0 +1,108 @@
+
+<section class="conteudo">
+
+    <h2>Olá, {{usuario.nome}}!</h2>
+    <p>Bem-vindo ao sistema de agendamento escolar.</p>
+
+    <div class="titulo-lista">
+        <h2>Espaços cadastrados</h2>
+
+        {{#if ehAdmin}}
+            <a class="botao" href="/espacos/cadastrar">
+                Cadastrar espaço
+            </a>
+        {{/if}}
+    </div>
+
+    <div class="lista">
+
+        {{#each espacos}}
+
+            <div class="card">
+
+                <h3>{{nome}}</h3>
+                <p>DEBUG: {{this.id}}</p>
+
+                <p><strong>Tipo:</strong> {{tipo}}</p>
+
+                <p>
+                    <strong>Capacidade:</strong>
+                    {{capacidade}} pessoas
+                </p>
+
+                <p>{{descricao}}</p>
+
+                {{#if @root.ehAdmin}}
+
+                    <a href="/espacos/editar/{{this.id}}">
+                        Editar
+                    </a>
+
+                    <form
+                        action="/espacos/excluir/{{this.id}}"
+                        method="POST"
+                        class="form-inline"
+                        onsubmit="return confirm('Deseja excluir este espaço?')"
+                    >
+                        <button type="submit">Excluir</button>
+                    </form>
+
+                {{else}}
+
+                    <form action="/reservas/cadastrar" method="POST">
+
+                        <input
+                            type="hidden"
+                            name="espacoId"
+                            value="{{this.id}}"
+                        >
+
+                        <label>Data:</label>
+                        <input type="date" name="data" required>
+
+                        <label>Horário:</label>
+                        <input type="time" name="horario" required>
+
+                        <button type="submit">
+                            Solicitar reserva
+                        </button>
+
+                    </form>
+
+                {{/if}}
+
+            </div>
+
+        {{else}}
+
+            <p>Nenhum espaço cadastrado.</p>
+
+        {{/each}}
+
+    </div>
+
+    {{#unless ehAdmin}}
+
+        <h2>Minhas reservas</h2>
+
+        {{#each reservas}}
+
+            <div class="card reserva">
+
+                <h3>{{Espaco.nome}}</h3>
+
+                <p><strong>Data:</strong> {{data}}</p>
+                <p><strong>Horário:</strong> {{horario}}</p>
+                <p><strong>Status:</strong> {{status}}</p>
+
+            </div>
+
+        {{else}}
+
+            <p>Você ainda não possui reservas.</p>
+
+        {{/each}}
+
+    {{/unless}}
+
+</section>
