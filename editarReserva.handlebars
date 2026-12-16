@@ -1,0 +1,20 @@
+<section class="conteudo">
+
+    <h2>Editar reserva</h2>
+
+    <p><strong>Espaço:</strong> {{reserva.Espaco.nome}}</p>
+
+    <form action="/reservas/editar/{{reserva.id}}" method="POST">
+
+        <label for="data">Data</label>
+        <input type="date" id="data" name="data" value="{{reserva.data}}" required>
+
+        <label for="horario">Horário</label>
+        <input type="text" id="horario" name="horario" value="{{reserva.horario}}" required>
+
+        <button type="submit">Salvar</button>
+        <a href="/inicio">Cancelar</a>
+
+    </form>
+
+</section>
